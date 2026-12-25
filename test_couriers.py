@@ -65,12 +65,14 @@ class TestCourierClient:
         )
         with pytest.raises(requests.exceptions.HTTPError):
             client.get_courier_by_id(2)
+            
     def test_update_courier(self, client, new_courier_data):
         created = client.create_courier(new_courier_data)
         courier_id = created["id"]
         new_first_name = "НовоеИмя"
         updated = client.update_courier(courier_id, {"first_name": new_first_name})
         assert updated["first_name"] == "НовоеИмя"
+
     def test_create_courier_without_first_name(self, client):
         data_without_first_name = {
             "last_name": "Фамилия",
@@ -78,6 +80,7 @@ class TestCourierClient:
         }
         with pytest.raises(requests.exceptions.HTTPError):
          client.create_courier(data_without_first_name)
+
     def test_get_courier_with_invalid_id(self,client):
         with pytest.raises(requests.exceptions.HTTPError):
             client.get_courier_by_id(99999)
